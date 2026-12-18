@@ -1,0 +1,152 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Guess the Imposter</title>
+<meta name="claude:search" content="Guess the Imposter is a classroom mystery game styled like Among Us, run by a host on a laptop and projector. The host adds players, splits them into batches and runs rounds of secret words, hints, an emergency meeting, voting and a reveal, with scoring and a winner screen. Dark red neon spaceship look with synthesized sound effects. Similar to Among Us, Spyfall and Undercover party games.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#09040a;--c:#1c1013;--c2:#2b1519;--red:#ff1f3d;--tx:#f5ecec;--mu:#a99299;--gd:#ffd24a;--ok:#35e08a;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);min-height:100%}*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#4a0b18,var(--bg) 65%) var(--bg);color:var(--tx);font:16px/1.4 system-ui,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+#bg{position:fixed;inset:0;z-index:0}#app{position:relative;z-index:1}
+#bar{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);right:8px;z-index:40;display:flex;gap:6px;align-items:center}
+#hp{position:fixed;inset:0;z-index:50;overflow:auto;background:#07030bf2}
+#mo{position:fixed;inset:0;z-index:60;background:#000a;display:flex;align-items:center;justify-content:center;padding:16px}
+.mb{background:var(--c);border:2px solid var(--red);border-radius:14px;padding:20px;max-width:520px;width:100%;box-shadow:0 0 40px #ff1f3d77}
+.ctr,.wr{max-width:1100px;margin:0 auto;padding:56px 16px 40px;display:flex;flex-direction:column;gap:16px}
+.ctr{align-items:center;text-align:center;min-height:100vh;justify-content:center}.ctr>.g,.ctr>.cd{width:100%}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center}
+.row2{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid #ffffff14}
+.cd{background:linear-gradient(160deg,var(--c2),var(--c));border:1px solid #ff1f3d55;border-radius:14px;padding:14px;text-align:center;display:flex;flex-direction:column;gap:6px;align-items:center}
+.cd small{color:var(--mu)}.cd>b{font-size:1.3rem}.wr .cd{align-items:stretch;text-align:left}.wr .g .cd{align-items:center;text-align:center}
+.btn{background:#1a0509;color:#fff;border:2px solid var(--red);border-radius:12px;padding:.7em 1.3em;font:700 1rem inherit;letter-spacing:.06em;cursor:pointer;box-shadow:0 0 14px #ff1f3d88,inset 0 0 12px #ff1f3d33;transition:.2s}
+.btn:hover{background:var(--red);box-shadow:0 0 30px var(--red)}.btn:disabled{opacity:.35;pointer-events:none}.btn.s{padding:.35em .7em;font-size:.85rem}.btn.big{font-size:1.3rem;padding:.8em 1.8em}
+input,select,textarea{background:#12090b;color:var(--tx);border:1px solid #ff1f3d66;border-radius:8px;padding:8px;font:inherit}input[type=range]{padding:0;accent-color:var(--red);width:110px}input[type=number]{width:80px}
+.t{font-size:clamp(2.2rem,8vw,5.5rem);margin:0;letter-spacing:.08em;text-shadow:0 0 12px var(--red),0 0 40px var(--red);animation:fl 3s infinite}.t.sm{font-size:clamp(1.6rem,4vw,3rem)}
+h2,h3{margin:0}.neon{color:var(--red);text-shadow:0 0 12px var(--red);font-weight:800;letter-spacing:.12em;font-size:clamp(1.1rem,3vw,1.8rem)}.mu{color:var(--mu)}
+.gold{color:var(--gd);text-shadow:0 0 20px var(--gd)}.t.gold{animation:gl 1.2s infinite}
+.tm{font:900 clamp(5rem,22vw,14rem)/1 ui-monospace,Consolas,monospace;text-shadow:0 0 30px var(--red)}
+.av{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50% 50% 40% 40%;font-style:normal;font-weight:800;color:#fff;box-shadow:0 0 12px #000,inset -6px -6px 0 #0004}
+.pr{display:flex;gap:6px;align-items:center;margin:4px 0}.pr input{flex:1;min-width:0}.pl{max-height:420px;overflow:auto}
+.pc{cursor:pointer}.pc.dn{border-color:var(--ok)}.pc.cur{box-shadow:0 0 22px var(--red);animation:pu 1s infinite}.pk{user-select:none;touch-action:none;cursor:pointer}
+.imp{border-color:var(--red);box-shadow:0 0 25px var(--red)}.sus{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}.sus .cd{animation:shk .15s infinite;padding:30px 50px}
+.em{position:fixed;inset:0;z-index:-1;background:#f00;animation:flash .7s infinite;pointer-events:none}.pu{animation:pu 1s infinite}
+.mk{font-size:clamp(6rem,20vw,11rem);filter:drop-shadow(0 0 30px var(--gd));animation:pu 1.5s infinite}.nl{font-size:.85rem;color:var(--mu)}
+@keyframes fl{0%,92%,100%{opacity:1}94%{opacity:.6}96%{opacity:1}98%{opacity:.5}}@keyframes pu{50%{transform:scale(1.05)}}
+@keyframes flash{0%,100%{opacity:.28}50%{opacity:0}}@keyframes shk{25%{transform:translate(2px,1px)}75%{transform:translate(-2px,-1px)}}
+@keyframes gl{50%{text-shadow:0 0 50px var(--gd),0 0 90px var(--gd)}}
+@media(prefers-reduced-motion:reduce){.em,.t,.pu,.mk,.sus .cd{animation:none}}
+</style></head><body><canvas id="bg"></canvas><div id="bar"></div><div id="app"></div><div id="hp" hidden></div><div id="mo" hidden></div>
+<script>
+const $=s=>document.querySelector(s),ADMIN=location.hash=="#admin";
+const def=()=>({P:[],B:[],sz:"7,7,7,7,7,8",D:{w:45,h:120,m:45,v:5,r:15},scr:"land",cb:null,rd:null,used:[],vol:.7,mus:.5,sfx:.8,mute:0,t:{d:0,left:0,run:0,end:0},nid:1,R:5});
+const ld=s=>Object.assign(def(),JSON.parse(s));
+let G;try{G=ld(localStorage.getItem("gti")||"{}")}catch(e){G=def()}
+const save=()=>{try{localStorage.setItem("gti",JSON.stringify(G))}catch(e){}};
+const PAIRS=[["Tea","Coffee"],["Cat","Dog"],["Pizza","Burger"],["Cricket","Football"],["Moon","Sun"],["Train","Bus"],["Pen","Pencil"],["Rain","Snow"],["Mango","Banana"],["Guitar","Violin"],["Doctor","Nurse"],["Beach","Desert"],["Milk","Curd"],["Bike","Scooter"],["Tiger","Lion"],["Laptop","Tablet"]];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const pn=id=>(G.P.find(p=>p.id==id)||{n:"?"}).n,sc=i=>(G.P.find(p=>p.id==i)||{s:0}).s,B=()=>G.B[G.cb];
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const fmt=s=>{s=Math.ceil(s);return(s/60|0)+":"+String(s%60).padStart(2,"0")};
+const tf=()=>G.scr=="vote"?Math.ceil(tleft()):fmt(tleft());
+const av=id=>`<i class=av style="background:hsl(${id*47%360} 70% 45%)">${esc((pn(id)[0]||"?").toUpperCase())}</i>`;
+const S={c:0,m:0,mu:[],
+init(){if(ADMIN)return;if(!this.c){this.c=new(window.AudioContext||window.webkitAudioContext)();this.m=this.c.createGain();this.m.connect(this.c.destination)}this.c.resume();this.vol()},
+vol(){if(this.m)this.m.gain.value=G.mute?0:G.vol},
+o(f,t,d,ty,v,f2,mu){if(!this.c)return;const c=this.c,n=c.currentTime+t,o=c.createOscillator(),g=c.createGain();o.type=ty||"sine";o.frequency.setValueAtTime(f,n);if(f2)o.frequency.exponentialRampToValueAtTime(f2,n+d);g.gain.setValueAtTime(.0001,n);g.gain.linearRampToValueAtTime(Math.max(.0002,v*(mu?G.mus:G.sfx)),n+.03);g.gain.exponentialRampToValueAtTime(.0001,n+d);o.connect(g);g.connect(this.m);o.start(n);o.stop(n+d+.05)},
+drone(f,p){this.stop();if(!this.c)return;const c=this.c,g=c.createGain();g.gain.value=.18*G.mus;g.connect(this.m);const l=c.createOscillator(),lg=c.createGain();l.frequency.value=p?1.2:.25;lg.gain.value=.09*G.mus;l.connect(lg);lg.connect(g.gain);l.start();this.mu=[l,g];[f,f*1.5,f*1.006].forEach(x=>{const o=c.createOscillator(),lp=c.createBiquadFilter();o.type="sawtooth";o.frequency.value=x;lp.type="lowpass";lp.frequency.value=300;o.connect(lp);lp.connect(g);o.start();this.mu.push(o)})},
+stop(){this.mu.forEach(o=>{try{o.stop?o.stop():o.disconnect()}catch(e){}});this.mu=[]},
+play(n){if(!this.c)return;const o=(...a)=>this.o(...a);({
+start(){o(55,0,2.2,"sawtooth",.5,220);o(110,.2,2.4,"sine",.5,55);o(440,1.4,.8,"triangle",.3,880)},
+tick(){o(1100,0,.06,"square",.12)},tick2(){o(1700,0,.08,"square",.3)},beep(){o(660,0,.25,"square",.3)},go(){o(1320,0,.7,"square",.4);o(660,0,.7,"sawtooth",.3)},
+siren(){for(let i=0;i<6;i++)o(i%2?640:960,i*.5,.5,"sawtooth",.4)},alarm(){for(let i=0;i<4;i++)o(1000,i*.3,.2,"square",.4)},
+ok(){o(660,0,.15,"sine",.4);o(990,.15,.3,"sine",.4)},susp(){o(70,0,4,"sawtooth",.3,180);for(let i=0;i<7;i++)o(55,i*.6,.25,"sine",.7)},
+rev(){o(220,0,.15,"sawtooth",.6,40);o(50,0,2,"sine",.8);o(880,.15,1,"triangle",.35)},win(){[523,659,784,1047,1319,1568].forEach((f,i)=>o(f,i*.16,.8,"triangle",.4))}
+})[n]()}};
+let ls=-1;
+const tgo=()=>{G.t.run=1;G.t.end=Date.now()+G.t.left*1000;ls=-1;save()};
+const tset=(d,go)=>{G.t={d,left:d,run:0,end:0};ls=-1;go?tgo():save()};
+const tleft=()=>G.t.run?Math.max(0,(G.t.end-Date.now())/1000):G.t.left;
+const tctl=end=>`<div class=row>${G.t.run?`<button class=btn data-a=tp>PAUSE</button>`:`<button class=btn data-a=ts ${G.t.left<=0?"disabled":""}>${G.t.left<G.t.d?"RESUME":"START TIMER"}</button>`}<button class=btn data-a=tr>RESET</button>${end}</div>`;
+function tk(s){if(s<=0)return;if(G.scr=="meet")S.play(s<=10?"tick2":"tick");else if(G.scr=="vote"&&G.rd.vph==1)S.play("beep")}
+function tend(){const r=G.rd,s=G.scr;if(s=="words")return go("hints");if(s=="hints")S.play("alarm");else if(s=="meet"){S.play("alarm");r.up=1}else if(s=="vote"&&r.vph==1){r.vph=2;S.play("go")}else if(s=="rev"&&!r.ph)return A.show();save();render()}
+function go(s){G.scr=s;const r=G.rd,D=G.D;
+if(s=="words"){tset(D.w,1);S.drone(55)}
+if(s=="hints"){tset(D.h,1);S.drone(73,1)}
+if(s=="meet"){S.stop();S.play("siren");tset(D.m);r.up=0}
+if(s=="vote"){r.vph=0;r.lock={};r.votes={};tset(D.v);S.play("alarm")}
+if(s=="rev"){r.ph=0;S.play("susp");tset(D.r,1)}
+save();render()}
+const tally=r=>{const t={};r.act.forEach(i=>t[i]=0);Object.values(r.votes).forEach(v=>t[v]++);const m=Math.max(...Object.values(t));return{t,top:r.act.filter(i=>t[i]==m)}};
+const board=b=>`<div class=cd>${[...b.ids].sort((x,y)=>sc(y)-sc(x)).map((i,k)=>`<div class=row2><span>${k+1}. ${esc(pn(i))}${G.rd&&G.rd.bench.includes(i)?" 💤":""}</span><b>${sc(i)}</b></div>`).join("")}</div>`;
+const resUI=()=>`<div class=cd><h3>LEADERBOARD (ALL BATCHES)</h3>${[...G.P].sort((a,b)=>b.s-a.s).map((p,k)=>`<div class=row2><span>${k+1}. ${esc(p.n)} <small>batch ${G.B.findIndex(b=>b.ids.includes(p.id))+1||"–"}</small></span><b>${p.s}</b></div>`).join("")||"<small>No participants yet.</small>"}</div>`;
+function pUI(){return`<div class=cd><h3>PARTICIPANTS (${G.P.length}/43)</h3><textarea rows=3 placeholder="Type names, one per line"></textarea>
+<div class=row><button class="btn s" data-a=add>ADD NAMES</button><input value="${G.sz}" data-c=sz style="width:10em" title="Batch sizes, comma separated"><button class="btn s" data-a=div>AUTO-DIVIDE INTO BATCHES</button></div>
+<small>Batch sizes (default: five of 7 and one of 8; with 8 players, one player rests each round in rotation).</small>
+<div class=pl>${G.P.map(p=>{const b=G.B.findIndex(b=>b.ids.includes(p.id));return`<div class=pr>${av(p.id)}<input value="${esc(p.n)}" data-c=nm data-i=${p.id}><select data-c=mv data-i=${p.id}><option value=-1 ${b<0?"selected":""}>—</option>${G.B.map((_,i)=>`<option value=${i} ${i==b?"selected":""}>B${i+1}</option>`).join("")}</select><button class="btn s" data-a=sm data-i=${p.id}>−5</button><b>${p.s}</b><button class="btn s" data-a=sp data-i=${p.id}>+5</button><button class="btn s" data-a=rm data-i=${p.id}>✕</button></div>`}).join("")}</div></div>`}
+const ST=[["Secret word distribution","Six players get the same word; one gets a different but related word. That player is the Imposter. Never show your word or role."],["Hint giving","Each player gives one short hint without saying the word. Everyone takes part."],["Emergency meeting","A siren sounds. Discuss, question each other and look for odd hints before the timer ends."],["Voting","A 5-second countdown, then everyone points at their suspect at once. The host records the votes. No changes."],["Imposter reveal","The most-voted player is shown, then their true role is revealed."],["Score update","Each crew member who voted for the Imposter scores +10. If the Imposter escapes (an innocent is top-voted, or a tie) the Imposter scores +20."]];
+const RL=["Do not directly reveal secret words.","Every player must give a hint.","No external assistance.","No showing secret words.","Everyone takes part in discussion and voting.","Voting is simultaneous.","Votes cannot be changed.","The host’s decision is final."];
+const V={
+land:()=>`<section class=ctr><div style="font-size:4rem" class=pu>🚨</div><h1 class=t>GUESS THE IMPOSTER</h1><p class=neon>TRUST NO ONE.<br>OBSERVE. SUSPECT. ELIMINATE.</p><p class=mu>A game of secrets, deception and observation.</p><div class=g>${[["Entry Fee","₹30"],["Participants","43"],["Batches","6"],["Players per game","7"],["Rounds","5"],["Duration","≈5–7 min per round"]].map(([a,b])=>`<div class=cd><small>${a}</small><b>${b}</b></div>`).join("")}</div><div class=row><button class="btn big" data-a=how>HOW TO PLAY</button><button class="btn big" data-a=setup>START GAME</button></div></section>`,
+how:()=>`<section class=wr><h1 class="t sm">HOW TO PLAY</h1><div class=cd><p>Most players receive the same secret word. One player receives a different but related word and is the <b class=neon>Imposter</b>. Give hints without revealing your word. The Imposter must blend in.</p></div>${ST.map((s,i)=>`<div class=cd><h3 class=neon>Stage ${i+1}: ${s[0]}</h3><div>${s[1]}</div></div>`).join("")}<div class=cd><h3 class=neon>Rules</h3>${RL.map(x=>`<div>• ${x}</div>`).join("")}</div><div class=row><button class="btn big" data-a=land>BACK</button><button class="btn big" data-a=setup>START GAME</button></div></section>`,
+setup:()=>`<section class=wr><h1 class="t sm">GAME DASHBOARD</h1><div class=g>${G.B.map((b,i)=>`<div class=cd><h3>BATCH ${i+1}</h3><small>${b.ids.length} players · round ${b.r}/${b.n}</small><div class=nl>${b.ids.map(x=>esc(pn(x))).join(", ")}</div><button class="btn s" data-a=sel data-i=${i}>${b.r>=b.n?"RESULTS":"PLAY"}</button></div>`).join("")||`<p class=mu>Add participants, then auto-divide them into batches.</p>`}</div><div class=row><button class=btn data-a=csv>EXPORT CSV</button><button class=btn data-a=hp>HOST PANEL</button><button class=btn data-a=land>HOME</button></div>${pUI()}${resUI()}</section>`,
+lob:()=>{const b=B();return`<section class=ctr><h1 class=t>BATCH ${G.cb+1}</h1><h2 class=neon>ROUND ${b.r+1} OF ${b.n}</h2>${board(b)}<div class=row><button class="btn big" data-a=start>START ROUND</button><button class=btn data-a=setup>BACK</button></div></section>`},
+intro:()=>`<section class=ctr><h1 class=t>A NEW ROUND BEGINS</h1><h2 class=neon>BATCH ${G.cb+1} · ROUND ${G.rd.n} OF ${B().n}</h2></section>`,
+words:()=>{const r=G.rd;return`<section class=ctr><h2 class=neon>SECRET WORD DISTRIBUTION</h2><p class=mu>Batch ${G.cb+1}, round ${r.n}. Hold your name to peek at your word. The full list is in the Host Panel.</p><div class=tm id=tm>${tf()}</div>${tctl(`<button class=btn data-a=skip>SKIP TO HINTS</button>`)}<div class=g>${r.act.map(i=>`<div class="cd pk" data-pk=${i}>${av(i)}<b>${esc(pn(i))}</b><small class=w>HOLD TO PEEK</small></div>`).join("")}</div></section>`},
+hints:()=>{const r=G.rd,d=r.act.filter(i=>r.hint[i]).length,cur=r.act.find(i=>!r.hint[i]);return`<section class=ctr><h2 class=neon>HINT TIME</h2><p class=mu>One short hint each, in order. Tap a player once their hint is done.</p><div class=tm id=tm>${tf()}</div>${tctl("")}<div class=g>${r.act.map((i,k)=>`<div class="cd pc ${r.hint[i]?"dn":i==cur?"cur":""}" data-a=hint data-i=${i}><small>Player ${k+1}</small>${av(i)}<b>${esc(pn(i))}</b>${r.hint[i]?"✔ hint given":"…"}</div>`).join("")}</div>${d==r.act.length?`<h1 class="t sm gold">EMERGENCY MEETING READY</h1>`:""}<button class="btn big" data-a=meet ${d==r.act.length||tleft()<=0?"":"disabled"}>🚨 EMERGENCY MEETING</button></section>`},
+meet:()=>{const r=G.rd;return`<div class=em></div><section class=ctr><h1 class="t pu">🚨 EMERGENCY MEETING 🚨</h1><h2 class=neon>WHO IS THE IMPOSTER?</h2><div class=tm id=tm>${tf()}</div>${r.up?`<h2 class=gold>TIME’S UP! PREPARE TO VOTE.</h2><button class="btn big" data-a=vote>PROCEED TO VOTING</button>`:tctl(`<button class=btn data-a=endd>END DISCUSSION</button>`)}<div class=g>${r.act.map(i=>`<div class=cd>${av(i)}<b>${esc(pn(i))}</b></div>`).join("")}</div></section>`},
+vote:()=>{const r=G.rd,n=Object.keys(r.lock).length,all=n==r.act.length;return`<section class=ctr><h1 class=t>VOTING TIME</h1><h2 class=neon>IDENTIFY THE IMPOSTER</h2>${r.vph==0?`<p class=mu>When the countdown ends, everyone points at their suspect at the same moment.</p><button class="btn big" data-a=vs>START ${G.D.v}-SECOND COUNTDOWN</button>`:r.vph==1?`<div class=tm id=tm>${tf()}</div>${tctl("")}`:`<h1 class="t gold">VOTE!</h1>${all?`<h2 class=gold>VOTING COMPLETE</h2><button class="btn big" data-a=rev>REVEAL RESULTS</button>`:`<p class=mu>Host: record each pointed vote (${n}/${r.act.length}). A locked vote is hidden and can’t be changed.</p>`}<div class=g>${r.act.map(i=>`<div class=cd>${av(i)}<b>${esc(pn(i))}</b>${r.lock[i]?`<div class=gold>✔ VOTE LOCKED</div>`:`<select id=v${i}><option value="">votes for…</option>${r.act.filter(j=>j!=i).map(j=>`<option value=${j}>${esc(pn(j))}</option>`).join("")}</select><button class="btn s" data-a=lock data-i=${i}>LOCK VOTE</button>`}</div>`).join("")}</div>`}</section>`},
+rev:()=>{const r=G.rd,t=tally(r),imp=r.imp,b=B();
+if(!r.ph)return`<section class=ctr><h1 class=t>THE VOTES ARE IN…</h1><div class=sus>${t.top.map(i=>`<div class=cd>${av(i)}<h2>${esc(pn(i))}</h2></div>`).join("")}</div><h2 class="neon pu">${t.top.length>1?"A TIE…":"…IS THE IMPOSTER?"}</h2><div class=tm id=tm style="font-size:4rem">${tf()}</div><button class="btn big" data-a=show>REVEAL NOW</button></section>`;
+const x=r.res;return`<section class=ctr><h1 class="t ${x.caught?"gold":""}">${x.caught?"IMPOSTER IDENTIFIED!":"THE IMPOSTER ESCAPED!"}</h1><h2>Most votes: ${x.top.map(i=>esc(pn(i))).join(" & ")} — ${x.top.length>1?"a tie":x.top[0]==imp?"THE IMPOSTER":"an innocent crew member"}</h2><h2>The Imposter was <span class=neon>${esc(pn(imp))}</span> (word “${esc(r.o)}”; crew word “${esc(r.w)}”)</h2><div class=g>${r.act.map(i=>`<div class="cd ${i==imp?"imp":""}">${av(i)}<b>${esc(pn(i))}</b><div>${x.t[i]} vote${x.t[i]==1?"":"s"}</div>${i==imp?"🕵️ IMPOSTER":"🧑‍🚀 CREW"}<div class=gold>${x.pts[i]?"+"+x.pts[i]:""}</div></div>`).join("")}</div><h2 class=neon>ROUND COMPLETED</h2>${board(b)}<button class="btn big" data-a=next>${b.r>=b.n?"FINISH GAME":"NEXT ROUND"}</button></section>`},
+win:()=>{const b=B(),s=[...b.ids].sort((x,y)=>sc(y)-sc(x)),m=sc(s[0]),w=s.filter(i=>sc(i)==m);return`<section class=ctr><h1 class=t>GAME COMPLETED</h1><div class=mk>🎭</div>${w.length==1?`<h1 class="t gold">🏆 ${esc(pn(w[0]))} 🏆</h1><h2 class=gold>BATCH ${G.cb+1} CHAMPION · ${m} POINTS</h2>`:`<h1 class="t gold">IT’S A TIE!</h1><h2 class=gold>${w.map(i=>esc(pn(i))).join(" & ")} · ${m} POINTS</h2><button class="btn big" data-a=tie>TIE-BREAKER ROUND</button>`}${board(b)}<button class="btn big" data-a=setup>ALL BATCHES</button></section>`}};
+function hpUI(){const r=G.rd,D=G.D;return`<div class=wr><div class=row><h1 class="t sm">HOST PANEL</h1>${ADMIN?"":`<button class=btn data-a=hx>CLOSE</button>`}</div>
+<div class=cd>Stage: <b>${G.scr.toUpperCase()}</b>${r?` · batch ${G.cb+1} · round ${r.n}`:""}<small>Keep this panel off the projector. Open this page with #admin in a second window on the same computer to run it there; it stays in sync. Different computers don’t share data because there is no backend.</small></div>
+${r?`<div class=cd><h3>SECRET WORDS (HOST ONLY)</h3>${r.act.map(i=>`<div>${esc(pn(i))}: <b>${i==r.imp?esc(r.o)+" ★ IMPOSTER":esc(r.w)}</b></div>`).join("")}<small>Resting: ${r.bench.map(pn).join(", ")||"none"}</small><button class="btn s" data-a=rs>RESTART ROUND</button></div>`:""}
+${pUI()}
+<div class=cd><h3>TIMERS (seconds)</h3><div class=row>${[["w","Words"],["h","Hints"],["m","Discussion"],["v","Vote count"],["r","Reveal"]].map(([k,l])=>`<label>${l}<br><input type=number min=3 value=${D[k]} data-c=dd data-k=${k}></label>`).join("")}</div></div>
+<div class=cd><h3>SOUND</h3><div class=row>${[["vol","Master"],["mus","Music"],["sfx","Effects"]].map(([k,l])=>`<label>${l}<br><input type=range min=0 max=1 step=.05 value=${G[k]} data-c=${k}></label>`).join("")}<button class="btn s" data-a=mu>${G.mute?"UNMUTE":"MUTE"}</button></div><div class=row>${["start","siren","tick","beep","go","ok","susp","rev","win","alarm"].map(n=>`<button class="btn s" data-a=tst data-n=${n}>TEST ${n.toUpperCase()}</button>`).join("")}</div></div>
+<div class=cd><div class=row><button class=btn data-a=csv>EXPORT CSV</button><button class=btn data-a=rsc>RESET SCORES</button><button class=btn data-a=rall>DELETE ALL DATA</button></div></div>${resUI()}</div>`}
+function hpr(){const h=$("#hp"),y=h.scrollTop;h.innerHTML=hpUI();h.scrollTop=y}
+function render(){const n=["intro","words","hints","meet","vote","rev"];if((n.includes(G.scr)&&!G.rd)||(["lob","win"].includes(G.scr)&&!B()))G.scr="setup";if(!ADMIN)$("#app").innerHTML=(V[G.scr]||V.land)();if(ADMIN||!$("#hp").hidden)hpr()}
+let Q;const showMo=h=>{const m=$("#mo");m.innerHTML=`<div class=mb>${h}</div>`;m.hidden=false},closeMo=()=>{$("#mo").hidden=true};
+const ask=(t,f)=>{Q=f;showMo(`<p>${t}</p><div class=row><button class=btn data-a=yes>CONFIRM</button><button class=btn data-a=no>CANCEL</button></div>`)};
+const msg=t=>showMo(`<p>${t}</p><button class=btn data-a=no>OK</button>`);
+const bar=()=>{$("#bar").innerHTML=`<button class="btn s" data-a=mu>${G.mute?"🔇":"🔊"}</button><input type=range min=0 max=1 step=.05 value=${G.vol} data-c=vol><button class="btn s" data-a=hp>HOST</button>`};
+const mk=ids=>({ids,r:0,n:G.R,hist:[]}),nav=s=>()=>{S.stop();G.t.run=0;G.scr=s;save();render()};
+const A={how:nav("how"),setup:nav("setup"),land:nav("land"),yes(){closeMo();Q&&Q()},no:closeMo,hp(){$("#hp").hidden=false;hpr()},hx(){$("#hp").hidden=true},
+mu(){G.mute=!G.mute;S.vol();save();bar();render()},tst(e){S.init();S.play(e.dataset.n)},
+ts(){tgo();render()},tp(){G.t.left=tleft();G.t.run=0;save();render()},tr(){tset(G.t.d);render()},
+add(e){const t=e.closest(".cd").querySelector("textarea");t.value.split("\n").map(s=>s.trim()).filter(Boolean).forEach(n=>G.P.push({id:G.nid++,n,s:0}));t.value="";save();render()},
+div(){ask("Auto-divide everyone into new batches? Round progress resets; scores are kept.",()=>{const z=G.sz.split(/[ ,]+/).map(Number).filter(x=>x>0),ids=shuf(G.P.map(p=>p.id));G.B=[];let k=0;z.forEach(n=>{if(k<ids.length)G.B.push(mk(ids.slice(k,k+=n)))});if(k<ids.length&&G.B.length)G.B[G.B.length-1].ids.push(...ids.slice(k));G.rd=null;save();render()})},
+sm(e){G.P.find(p=>p.id==e.dataset.i).s-=5;save();render()},sp(e){G.P.find(p=>p.id==e.dataset.i).s+=5;save();render()},
+rm(e){const i=+e.dataset.i;ask("Remove "+esc(pn(i))+" from the game?",()=>{G.P=G.P.filter(p=>p.id!=i);G.B.forEach(b=>b.ids=b.ids.filter(x=>x!=i));save();render()})},
+sel(e){G.cb=+e.dataset.i;G.rd=null;const b=B();G.scr=b.r>=b.n?"win":"lob";if(G.scr=="win")S.play("win");save();render()},
+start(){const b=B();if(b.ids.length<7)return msg("A batch needs at least 7 players. Move players in the Host Panel.");const n=b.r,k=b.ids.length-7,bench=[];for(let i=0;i<k;i++)bench.push(b.ids[(n*k+i)%b.ids.length]);
+const act=shuf(b.ids.filter(i=>!bench.includes(i)));if(G.used.length>=PAIRS.length)G.used=[];let pi;do{pi=Math.random()*PAIRS.length|0}while(G.used.includes(pi));G.used.push(pi);
+const f=Math.random()<.5,pr=PAIRS[pi];G.rd={n:n+1,w:pr[f?0:1],o:pr[f?1:0],imp:act[Math.random()*7|0],act,bench,hint:{},votes:{},lock:{},res:0,ph:0,up:0,vph:0};
+S.init();S.stop();S.play("start");G.scr="intro";save();render();setTimeout(()=>{if(G.scr=="intro")go("words")},3600)},
+skip(){go("hints")},hint(e){const h=G.rd.hint,i=e.dataset.i;h[i]=!h[i];S.play("tick");save();render()},meet(){go("meet")},vote(){go("vote")},rev(){go("rev")},
+endd(){G.t.run=0;G.t.left=0;G.rd.up=1;S.play("alarm");save();render()},
+vs(){G.rd.vph=1;tset(G.D.v,1);render()},
+lock(e){const id=+e.dataset.i,r=G.rd,v=$("#v"+id).value;if(!v||r.lock[id])return;r.votes[id]=+v;r.lock[id]=1;S.play(Object.keys(r.lock).length==r.act.length?"ok":"tick");save();render()},
+show(){const r=G.rd,b=B();if(r.ph)return;const q=tally(r),pts={},caught=q.top.length==1&&q.top[0]==r.imp;r.act.forEach(i=>{if(i!=r.imp&&r.votes[i]==r.imp)pts[i]=10});if(!caught)pts[r.imp]=20;
+Object.entries(pts).forEach(([i,v])=>G.P.find(p=>p.id==i).s+=v);r.res={t:q.t,top:q.top,caught,pts};r.ph=1;b.r++;b.hist.push({n:r.n,imp:r.imp,caught});G.t.run=0;S.stop();S.play("rev");save();render()},
+next(){const b=B();if(b.r>=b.n){G.scr="win";S.stop();S.play("win");save();render()}else A.start()},
+tie(){B().n++;A.start()},
+rs(){ask("Restart this round? Any points from it are reverted and new words are drawn.",()=>{const r=G.rd,b=B();if(!r)return;if(r.res){Object.entries(r.res.pts).forEach(([i,v])=>G.P.find(p=>p.id==i).s-=v);b.r--;b.hist.pop()}if(!ADMIN)$("#hp").hidden=true;A.start()})},
+rsc(){ask("Reset ALL scores and round progress?",()=>{G.P.forEach(p=>p.s=0);G.B.forEach(b=>{b.r=0;b.n=G.R;b.hist=[]});G.rd=null;G.scr="setup";save();render()})},
+rall(){ask("DELETE all participants, batches and scores? This cannot be undone.",()=>{G=def();save();bar();render()})},
+csv(){const t="Rank,Name,Batch,Score\n"+[...G.P].sort((a,b)=>b.s-a.s).map((p,k)=>[k+1,'"'+p.n.replace(/"/g,'""')+'"',G.B.findIndex(b=>b.ids.includes(p.id))+1,p.s].join(",")).join("\n");showMo(`<h3>RESULTS CSV</h3><textarea id=cv rows=10 style="width:100%" readonly>${esc(t)}</textarea><div class=row><button class=btn data-a=cp>COPY</button><button class=btn data-a=no>CLOSE</button></div><small class=mu>Paste into Excel or Google Sheets, or save as results.csv</small>`)},
+cp(){const e=$("#cv");e.select();try{document.execCommand("copy")}catch(x){}try{navigator.clipboard.writeText(e.value)}catch(x){}}};
+const C={sz(e){G.sz=e.value},nm(e){const p=G.P.find(p=>p.id==e.dataset.i);if(e.value.trim())p.n=e.value.trim();render()},
+mv(e){const i=+e.dataset.i,t=+e.value;G.B.forEach(b=>b.ids=b.ids.filter(x=>x!=i));if(t>=0)G.B[t].ids.push(i);render()},
+dd(e){G.D[e.dataset.k]=Math.max(3,+e.value||45)},vol(e){G.vol=+e.value;S.vol()},mus(e){G.mus=+e.value},sfx(e){G.sfx=+e.value}};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;S.init();const f=A[b.dataset.a];f&&f(b)});
+document.addEventListener("change",e=>{const b=e.target.closest("[data-c]");if(!b)return;C[b.dataset.c](b);save()});
+document.addEventListener("pointerdown",e=>{if(!S.c){S.init();if(G.scr=="land")S.play("susp")}const c=e.target.closest("[data-pk]");if(c&&G.rd){const i=+c.dataset.pk;c.querySelector(".w").textContent=i==G.rd.imp?G.rd.o:G.rd.w}});
+["pointerup","pointercancel"].forEach(v=>document.addEventListener(v,()=>document.querySelectorAll("[data-pk] .w").forEach(w=>w.textContent="HOLD TO PEEK")));
+addEventListener("storage",e=>{if(e.key=="gti"&&e.newValue){G=ld(e.newValue);S.vol();bar();render()}});
+if(!ADMIN)setInterval(()=>{if(G.t.run){const l=tleft(),s=Math.ceil(l);if(s!=ls){ls=s;tk(s)}if(l<=0){G.t.run=0;G.t.left=0;save();tend();return}}const e=$("#tm");if(e)e.textContent=tf()},100);
+(()=>{const c=$("#bg"),x=c.getContext("2d");let s=[];const rs=()=>{c.width=innerWidth;c.height=innerHeight;s=Array.from({length:120},()=>({x:Math.random()*c.width,y:Math.random()*c.height,z:Math.random()*2+.3}))};rs();addEventListener("resize",rs);(function f(){x.clearRect(0,0,c.width,c.height);x.fillStyle="#fff";s.forEach(p=>{p.x-=p.z*.3;if(p.x<0)p.x=c.width;x.globalAlpha=p.z/2.5;x.fillRect(p.x,p.y,p.z,p.z)});requestAnimationFrame(f)})()})();
+bar();if(ADMIN){$("#hp").hidden=false;$("#bar").hidden=true}
+if(G.scr=="intro"&&!ADMIN)go("words");else render();
+</script></body></html>
